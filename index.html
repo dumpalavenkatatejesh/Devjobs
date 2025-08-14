@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevJobs – Tech Job Board</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <div class="logo">DevJobs</div>
+    <input type="text" id="searchBar" placeholder="Search jobs or companies...">
+    <nav>
+      <a href="#">Post a Job</a>
+      <a href="#">Login</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Filters</h2>
+      <label>Role</label>
+      <select id="roleFilter">
+        <option value="">All</option>
+        <option>Frontend Developer</option>
+        <option>Backend Developer</option>
+        <option>Full Stack Developer</option>
+        <option>UI/UX Designer</option>
+        <option>DevOps Engineer</option>
+      </select>
+
+      <label>Tech Stack</label>
+      <select id="techFilter">
+        <option value="">All</option>
+        <option>HTML</option>
+        <option>CSS</option>
+        <option>JavaScript</option>
+        <option>React</option>
+        <option>Node.js</option>
+        <option>Python</option>
+        <option>Java</option>
+      </select>
+
+      <label>Location</label>
+      <select id="locationFilter">
+        <option value="">All</option>
+        <option>Bangalore</option>
+        <option>Hyderabad</option>
+        <option>Pune</option>
+        <option>Chennai</option>
+        <option>Mumbai</option>
+        <option>Delhi</option>
+        <option>Kolkata</option>
+        <option>Ahmedabad</option>
+      </select>
+
+      <label>Experience</label>
+      <select id="experienceFilter">
+        <option value="">All</option>
+        <option>Fresher</option>
+        <option>1-3 years</option>
+        <option>3-5 years</option>
+        <option>5+ years</option>
+      </select>
+
+      <button id="resetBtn">Reset Filters</button>
+    </aside>
+
+    <section class="jobs" id="jobList">
+      <div class="job-card" data-role="Frontend Developer" data-tech="HTML" data-location="Bangalore" data-experience="Fresher">
+  <h3>Frontend Developer</h3>
+  <p class="company">TechSphere</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Node.js" data-location="Hyderabad" data-experience="1-3 years">
+  <h3>Backend Developer</h3>
+  <p class="company">CodeCrafters</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">Node.js</span>
+    <span class="tag">Express</span>
+    <span class="tag">MongoDB</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="React" data-location="Pune" data-experience="3-5 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">WebWorks</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">React</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">CSS</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="CSS" data-location="Chennai" data-experience="Fresher">
+  <h3>UI/UX Designer</h3>
+  <p class="company">PixelPerfect</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">CSS</span>
+    <span class="tag">Figma</span>
+    <span class="tag">Photoshop</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="AWS" data-location="Mumbai" data-experience="5+ years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">CloudNine</p>
+  <p class="location">Mumbai</p>
+  <div class="tags">
+    <span class="tag">AWS</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Kubernetes</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="React" data-location="Delhi" data-experience="1-3 years">
+  <h3>Frontend Developer</h3>
+  <p class="company">BrightApps</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">React</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Python" data-location="Kolkata" data-experience="3-5 years">
+  <h3>Backend Developer</h3>
+  <p class="company">DataHive</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Django</span>
+    <span class="tag">PostgreSQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="JavaScript" data-location="Ahmedabad" data-experience="1-3 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">NextGen Coders</p>
+  <p class="location">Ahmedabad</p>
+  <div class="tags">
+    <span class="tag">JavaScript</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">React</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="CSS" data-location="Bangalore" data-experience="Fresher">
+  <h3>UI/UX Designer</h3>
+  <p class="company">Designify</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">CSS</span>
+    <span class="tag">Adobe XD</span>
+    <span class="tag">Figma</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="AWS" data-location="Hyderabad" data-experience="3-5 years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">InfraTech</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">AWS</span>
+    <span class="tag">Terraform</span>
+    <span class="tag">Jenkins</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="HTML" data-location="Pune" data-experience="Fresher">
+  <h3>Frontend Developer</h3>
+  <p class="company">AlphaWeb</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Java" data-location="Chennai" data-experience="5+ years">
+  <h3>Backend Developer</h3>
+  <p class="company">EnterpriseSoft</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">Java</span>
+    <span class="tag">Spring</span>
+    <span class="tag">Hibernate</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="Python" data-location="Mumbai" data-experience="3-5 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">InnovateHub</p>
+  <p class="location">Mumbai</p>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Flask</span>
+    <span class="tag">React</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="CSS" data-location="Delhi" data-experience="1-3 years">
+  <h3>UI/UX Designer</h3>
+  <p class="company">UIStudio</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">CSS</span>
+    <span class="tag">Illustrator</span>
+    <span class="tag">Figma</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+<div class="job-card" data-role="DevOps Engineer" data-tech="Azure" data-location="Kolkata" data-experience="5+ years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">BlueCloud</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">Azure</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Kubernetes</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="HTML" data-location="Ahmedabad" data-experience="Fresher">
+  <h3>Frontend Developer</h3>
+  <p class="company">BrightPixel</p>
+  <p class="location">Ahmedabad</p>
+  <div class="tags">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="PHP" data-location="Bangalore" data-experience="1-3 years">
+  <h3>Backend Developer</h3>
+  <p class="company">WebSolutions</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">PHP</span>
+    <span class="tag">Laravel</span>
+    <span class="tag">MySQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="React" data-location="Hyderabad" data-experience="3-5 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">TechGenius</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">React</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">MongoDB</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="CSS" data-location="Pune" data-experience="Fresher">
+  <h3>UI/UX Designer</h3>
+  <p class="company">DesignCraft</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">CSS</span>
+    <span class="tag">Sketch</span>
+    <span class="tag">Figma</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="AWS" data-location="Chennai" data-experience="3-5 years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">CloudMasters</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">AWS</span>
+    <span class="tag">Jenkins</span>
+    <span class="tag">Ansible</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="Vue.js" data-location="Mumbai" data-experience="1-3 years">
+  <h3>Frontend Developer</h3>
+  <p class="company">InnovateUI</p>
+  <p class="location">Mumbai</p>
+  <div class="tags">
+    <span class="tag">Vue.js</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Python" data-location="Delhi" data-experience="3-5 years">
+  <h3>Backend Developer</h3>
+  <p class="company">CodeLogic</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Flask</span>
+    <span class="tag">MySQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="JavaScript" data-location="Kolkata" data-experience="Fresher">
+  <h3>Full Stack Developer</h3>
+  <p class="company">DevCore</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">JavaScript</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">React</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="CSS" data-location="Ahmedabad" data-experience="1-3 years">
+  <h3>UI/UX Designer</h3>
+  <p class="company">CreativeMinds</p>
+  <p class="location">Ahmedabad</p>
+  <div class="tags">
+    <span class="tag">CSS</span>
+    <span class="tag">Figma</span>
+    <span class="tag">Adobe XD</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="Google Cloud" data-location="Bangalore" data-experience="5+ years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">CloudWave</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">Google Cloud</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Terraform</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="HTML" data-location="Hyderabad" data-experience="Fresher">
+  <h3>Frontend Developer</h3>
+  <p class="company">PixelPros</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Ruby" data-location="Pune" data-experience="3-5 years">
+  <h3>Backend Developer</h3>
+  <p class="company">CodeRuby</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">Ruby</span>
+    <span class="tag">Rails</span>
+    <span class="tag">PostgreSQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="JavaScript" data-location="Chennai" data-experience="1-3 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">TechBridge</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">JavaScript</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">Vue.js</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+<div class="job-card" data-role="UI/UX Designer" data-tech="Figma" data-location="Mumbai" data-experience="3-5 years">
+  <h3>UI/UX Designer</h3>
+  <p class="company">DesignHive</p>
+  <p class="location">Mumbai</p>
+  <div class="tags">
+    <span class="tag">Figma</span>
+    <span class="tag">Adobe XD</span>
+    <span class="tag">Prototyping</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="AWS" data-location="Delhi" data-experience="1-3 years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">InfraTech</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">AWS</span>
+    <span class="tag">Terraform</span>
+    <span class="tag">Kubernetes</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="Angular" data-location="Kolkata" data-experience="3-5 years">
+  <h3>Frontend Developer</h3>
+  <p class="company">AppCraft</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">Angular</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">RxJS</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Java" data-location="Ahmedabad" data-experience="Fresher">
+  <h3>Backend Developer</h3>
+  <p class="company">CodeMasters</p>
+  <p class="location">Ahmedabad</p>
+  <div class="tags">
+    <span class="tag">Java</span>
+    <span class="tag">Spring Boot</span>
+    <span class="tag">MySQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="Python" data-location="Bangalore" data-experience="5+ years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">DataSolutions</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Django</span>
+    <span class="tag">React</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="Sketch" data-location="Hyderabad" data-experience="1-3 years">
+  <h3>UI/UX Designer</h3>
+  <p class="company">UXStudio</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">Sketch</span>
+    <span class="tag">Figma</span>
+    <span class="tag">Prototyping</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="Azure" data-location="Pune" data-experience="3-5 years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">CloudCraft</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">Azure</span>
+    <span class="tag">Ansible</span>
+    <span class="tag">CI/CD</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="HTML" data-location="Chennai" data-experience="Fresher">
+  <h3>Frontend Developer</h3>
+  <p class="company">WebStart</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">Bootstrap</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="PHP" data-location="Mumbai" data-experience="3-5 years">
+  <h3>Backend Developer</h3>
+  <p class="company">ServerSide</p>
+  <p class="location">Mumbai</p>
+  <div class="tags">
+    <span class="tag">PHP</span>
+    <span class="tag">Laravel</span>
+    <span class="tag">PostgreSQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="JavaScript" data-location="Delhi" data-experience="1-3 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">AppDevCo</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">JavaScript</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">Angular</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="Figma" data-location="Kolkata" data-experience="Fresher">
+  <h3>UI/UX Designer</h3>
+  <p class="company">CreativeCore</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">Figma</span>
+    <span class="tag">Adobe XD</span>
+    <span class="tag">Wireframing</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="Google Cloud" data-location="Ahmedabad" data-experience="5+ years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">NextGenCloud</p>
+  <p class="location">Ahmedabad</p>
+  <div class="tags">
+    <span class="tag">Google Cloud</span>
+    <span class="tag">Docker</span>
+    <span class="tag">CI/CD</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="Vue.js" data-location="Bangalore" data-experience="3-5 years">
+  <h3>Frontend Developer</h3>
+  <p class="company">CodeFront</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">Vue.js</span>
+    <span class="tag">CSS</span>
+    <span class="tag">HTML</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+<div class="job-card" data-role="Backend Developer" data-tech="C#" data-location="Hyderabad" data-experience="1-3 years">
+  <h3>Backend Developer</h3>
+  <p class="company">DotNetWorks</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">C#</span>
+    <span class="tag">.NET Core</span>
+    <span class="tag">SQL Server</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="Ruby" data-location="Pune" data-experience="Fresher">
+  <h3>Full Stack Developer</h3>
+  <p class="company">RedRails</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">Ruby</span>
+    <span class="tag">Rails</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="Adobe XD" data-location="Chennai" data-experience="3-5 years">
+  <h3>UI/UX Designer</h3>
+  <p class="company">DesignPro</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">Adobe XD</span>
+    <span class="tag">Figma</span>
+    <span class="tag">UI Kits</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="Docker" data-location="Mumbai" data-experience="1-3 years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">DockMasters</p>
+  <p class="location">Mumbai</p>
+  <div class="tags">
+    <span class="tag">Docker</span>
+    <span class="tag">Kubernetes</span>
+    <span class="tag">AWS</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="Svelte" data-location="Delhi" data-experience="Fresher">
+  <h3>Frontend Developer</h3>
+  <p class="company">SvelteTech</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">Svelte</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">CSS</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Go" data-location="Kolkata" data-experience="5+ years">
+  <h3>Backend Developer</h3>
+  <p class="company">GoLangify</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">Go</span>
+    <span class="tag">gRPC</span>
+    <span class="tag">PostgreSQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="C++" data-location="Bangalore" data-experience="3-5 years">
+  <h3>Full Stack Developer</h3>
+  <p class="company">CppSolutions</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">C++</span>
+    <span class="tag">Qt</span>
+    <span class="tag">JavaScript</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="Canva" data-location="Ahmedabad" data-experience="Fresher">
+  <h3>UI/UX Designer</h3>
+  <p class="company">CreativeEdge</p>
+  <p class="location">Ahmedabad</p>
+  <div class="tags">
+    <span class="tag">Canva</span>
+    <span class="tag">Figma</span>
+    <span class="tag">Illustrator</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="Jenkins" data-location="Bangalore" data-experience="5+ years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">PipelinePro</p>
+  <p class="location">Bangalore</p>
+  <div class="tags">
+    <span class="tag">Jenkins</span>
+    <span class="tag">CI/CD</span>
+    <span class="tag">AWS</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Frontend Developer" data-tech="Tailwind CSS" data-location="Hyderabad" data-experience="1-3 years">
+  <h3>Frontend Developer</h3>
+  <p class="company">Tailwindify</p>
+  <p class="location">Hyderabad</p>
+  <div class="tags">
+    <span class="tag">Tailwind CSS</span>
+    <span class="tag">React</span>
+    <span class="tag">HTML</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Backend Developer" data-tech="Rust" data-location="Pune" data-experience="3-5 years">
+  <h3>Backend Developer</h3>
+  <p class="company">RustLabs</p>
+  <p class="location">Pune</p>
+  <div class="tags">
+    <span class="tag">Rust</span>
+    <span class="tag">Actix</span>
+    <span class="tag">PostgreSQL</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="Full Stack Developer" data-tech="Swift" data-location="Chennai" data-experience="Fresher">
+  <h3>Full Stack Developer</h3>
+  <p class="company">SwiftSoft</p>
+  <p class="location">Chennai</p>
+  <div class="tags">
+    <span class="tag">Swift</span>
+    <span class="tag">iOS</span>
+    <span class="tag">React Native</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="UI/UX Designer" data-tech="Photoshop" data-location="Delhi" data-experience="3-5 years">
+  <h3>UI/UX Designer</h3>
+  <p class="company">DesignPixel</p>
+  <p class="location">Delhi</p>
+  <div class="tags">
+    <span class="tag">Photoshop</span>
+    <span class="tag">Illustrator</span>
+    <span class="tag">Wireframes</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+<div class="job-card" data-role="DevOps Engineer" data-tech="Linux" data-location="Kolkata" data-experience="1-3 years">
+  <h3>DevOps Engineer</h3>
+  <p class="company">LinuxOps</p>
+  <p class="location">Kolkata</p>
+  <div class="tags">
+    <span class="tag">Linux</span>
+    <span class="tag">Shell Scripting</span>
+    <span class="tag">Ansible</span>
+  </div>
+  <button class="apply-btn">Apply</button>
+</div>
+
+
+
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
